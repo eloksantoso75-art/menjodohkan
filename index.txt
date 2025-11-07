@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Hukum Nun Sukun dan Tanwin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .instruction {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .quiz-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .column {
+            flex: 1;
+        }
+        
+        .column-title {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .item {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .item-number {
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            background-color: #3498db;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .item-content {
+            padding-left: 35px;
+            font-size: 16px;
+        }
+        
+        .arabic {
+            font-family: 'Arial', sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            direction: rtl;
+        }
+        
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-top: 10px;
+            background-color: white;
+            font-size: 14px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .reset-btn {
+            background-color: #e74c3c;
+        }
+        
+        .reset-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .score {
+            font-size: 24px;
+            margin-top: 10px;
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: normal;
+        }
+        
+        @media (max-width: 768px) {
+            .quiz-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kuis Menjodohkan: Hukum Nun Sukun dan Tanwin</h1>
+            <p>Tes pemahaman Anda tentang hukum Nun Sukun dan Tanwin dalam ilmu tajwid</p>
+        </header>
+        
+        <div class="instruction">
+            <p><strong>Instruksi:</strong> Jodohkan pernyataan di Kolom A dengan jawaban yang paling sesuai di Kolom B. Setiap jawaban di Kolom B hanya digunakan satu kali.</p>
+        </div>
+        
+        <div class="quiz-container">
+            <div class="column">
+                <div class="column-title">Kolom A (Pertanyaan/Istilah/Contoh)</div>
+                
+                <div class="item">
+                    <div class="item-number">1</div>
+                    <div class="item-content">Arti harfiah dari Izhar</div>
+                    <select id="q1">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">2</div>
+                    <div class="item-content">Arti harfiah dari Iqlab</div>
+                    <select id="q2">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">3</div>
+                    <div class="item-content">Arti harfiah dari Idgham</div>
+                    <select id="q3">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">4</div>
+                    <div class="item-content">Arti harfiah dari Ikhfa</div>
+                    <select id="q4">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">5</div>
+                    <div class="item-content">Arti dari Ghunnah</div>
+                    <select id="q5">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">6</div>
+                    <div class="item-content">Hukum bacaan yang berarti "Melebur dengan dengung"</div>
+                    <select id="q6">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">7</div>
+                    <div class="item-content">Hukum bacaan yang berarti "Melebur tanpa dengung"</div>
+                    <select id="q7">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">8</div>
+                    <div class="item-content">Huruf-huruf yang termasuk dalam Izhar Halqi (6 huruf)</div>
+                    <select id="q8">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">9</div>
+                    <div class="item-content">Huruf-huruf yang termasuk dalam Idgham Bi Ghunnah (4 huruf)</div>
+                    <select id="q9">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">10</div>
+                    <div class="item-content">Huruf-huruf yang termasuk dalam Idgham Bila Ghunnah (2 huruf)</div>
+                    <select id="q10">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="column">
+                <div class="column-title">Kolom A (Pertanyaan/Istilah/Contoh)</div>
+                
+                <div class="item">
+                    <div class="item-number">11</div>
+                    <div class="item-content">Huruf yang termasuk dalam Iqlab (1 huruf)</div>
+                    <select id="q11">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">12</div>
+                    <div class="item-content">Huruf-huruf yang termasuk dalam Ikhfa Haqiqi (15 huruf)</div>
+                    <select id="q12">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">13</div>
+                    <div class="item-content">Contoh bacaan: <span class="arabic">مَنْ آمَنَ</span> (Nun sukun bertemu Alif/Hamzah)</div>
+                    <select id="q13">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">14</div>
+                    <div class="item-content">Contoh bacaan: <span class="arabic">عَذَابٌ عَظِيمٌ</span> (Tanwin bertemu 'Ain)</div>
+                    <select id="q14">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">15</div>
+                    <div class="item-content">Contoh bacaan: <span class="arabic">مَنْ يَقُوْلُ</span> (Nun sukun bertemu Ya)</div>
+                    <select id="q15">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">16</div>
+                    <div class="item-content">Contoh bacaan: <span class="arabic">بَرْقٍ يَجْعَلُوْنَ</span> (Tanwin bertemu Ya)</div>
+                    <select id="q16">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">17</div>
+                    <div class="item-content">Contoh bacaan: <span class="arabic">مِنْ رَبِّهِمْ</span> (Nun sukun bertemu Ra)</div>
+                    <select id="q17">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">18</div>
+                    <div class="item-content">Contoh bacaan: <span class="arabic">سَمِيْعٌ بَصِيْرٌ</span> (Tanwin bertemu Ba)</div>
+                    <select id="q18">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">19</div>
+                    <div class="item-content">Contoh bacaan: <span class="arabic">مِنْ بَعْدِ</span> (Nun sukun bertemu Ba)</div>
+                    <select id="q19">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+                
+                <div class="item">
+                    <div class="item-number">20</div>
+                    <div class="item-content">Contoh bacaan: <span class="arabic">أَنْ صَدُّوْكُمْ</span> (Nun sukun bertemu Shad)</div>
+                    <select id="q20">
+                        <option value="">Pilih jawaban</option>
+                        <option value="A">A. Mengganti (bunyi Nun menjadi Mim)</option>
+                        <option value="B">B. Melebur atau memasukkan</option>
+                        <option value="C">C. Samar-samar</option>
+                        <option value="D">D. Jelas atau nyata</option>
+                        <option value="E">E. Dengung (yang keluar dari pangkal hidung)</option>
+                        <option value="F">F. Idgham Bi Ghunnah</option>
+                        <option value="G">G. Idgham Bila Ghunnah</option>
+                        <option value="H">H. ء , ه , ع , ح , غ , خ</option>
+                        <option value="I">I. ي , ن , م , و</option>
+                        <option value="J">J. ل , ر</option>
+                        <option value="K">K. ب</option>
+                        <option value="L">L. ت , ث , ج , د , ذ , ز , س , ش , ص , ض , ط , ظ , ف , ق , ك</option>
+                        <option value="M">M. Izhar Halqi</option>
+                        <option value="N">N. Izhar Halqi (Juga)</option>
+                        <option value="O">O. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="P">P. Idgham Bi Ghunnah (Juga)</option>
+                        <option value="Q">Q. Idgham Bila Ghunnah (Juga)</option>
+                        <option value="R">R. Iqlab</option>
+                        <option value="S">S. Iqlab (Juga)</option>
+                        <option value="T">T. Ikhfa Haqiqi</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="checkBtn">Periksa Jawaban</button>
+            <button id="resetBtn" class="reset-btn">Reset Kuis</button>
+        </div>
+        
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkBtn = document.getElementById('checkBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const resultDiv = document.getElementById('result');
+            
+            // Kunci jawaban
+            const answerKey = {
+                q1: 'D',   // Arti harfiah dari Izhar
+                q2: 'A',   // Arti harfiah dari Iqlab
+                q3: 'B',   // Arti harfiah dari Idgham
+                q4: 'C',   // Arti harfiah dari Ikhfa
+                q5: 'E',   // Arti dari Ghunnah
+                q6: 'F',   // Hukum bacaan yang berarti "Melebur dengan dengung"
+                q7: 'G',   // Hukum bacaan yang berarti "Melebur tanpa dengung"
+                q8: 'H',   // Huruf-huruf yang termasuk dalam Izhar Halqi (6 huruf)
+                q9: 'I',   // Huruf-huruf yang termasuk dalam Idgham Bi Ghunnah (4 huruf)
+                q10: 'J',  // Huruf-huruf yang termasuk dalam Idgham Bila Ghunnah (2 huruf)
+                q11: 'K',  // Huruf yang termasuk dalam Iqlab (1 huruf)
+                q12: 'L',  // Huruf-huruf yang termasuk dalam Ikhfa Haqiqi (15 huruf)
+                q13: 'M',  // Contoh bacaan: مَنْ آمَنَ
+                q14: 'N',  // Contoh bacaan: عَذَابٌ عَظِيمٌ
+                q15: 'O',  // Contoh bacaan: مَنْ يَقُوْلُ
+                q16: 'P',  // Contoh bacaan: بَرْقٍ يَجْعَلُوْنَ
+                q17: 'Q',  // Contoh bacaan: مِنْ رَبِّهِمْ
+                q18: 'R',  // Contoh bacaan: سَمِيْعٌ بَصِيْرٌ
+                q19: 'S',  // Contoh bacaan: مِنْ بَعْدِ
+                q20: 'T'   // Contoh bacaan: أَنْ صَدُّوْكُمْ
+            };
+            
+            // Fungsi untuk memeriksa jawaban
+            checkBtn.addEventListener('click', function() {
+                let score = 0;
+                let totalQuestions = Object.keys(answerKey).length;
+                let userAnswers = {};
+                
+                // Mengumpulkan jawaban pengguna
+                for (let i = 1; i <= totalQuestions; i++) {
+                    const selectElement = document.getElementById(`q${i}`);
+                    const userAnswer = selectElement.value;
+                    userAnswers[`q${i}`] = userAnswer;
+                    
+                    // Memeriksa jawaban
+                    if (userAnswer === answerKey[`q${i}`]) {
+                        score++;
+                        selectElement.style.backgroundColor = '#d4edda';
+                    } else {
+                        selectElement.style.backgroundColor = '#f8d7da';
+                    }
+                }
+                
+                // Menampilkan hasil
+                const percentage = Math.round((score / totalQuestions) * 100);
+                let resultClass = '';
+                let resultMessage = '';
+                let feedbackMessage = '';
+                
+                if (percentage >= 80) {
+                    resultClass = 'correct';
+                    resultMessage = 'Selamat! Anda sangat memahami hukum Nun Sukun dan Tanwin.';
+                    feedbackMessage = 'Pertahankan prestasi Anda!';
+                } else if (percentage >= 60) {
+                    resultClass = 'correct';
+                    resultMessage = 'Bagus! Anda sudah cukup memahami hukum Nun Sukun dan Tanwin.';
+                    feedbackMessage = 'Tetap belajar untuk meningkatkan pemahaman Anda.';
+                } else {
+                    resultClass = 'incorrect';
+                    resultMessage = 'Perlu belajar lagi.';
+                    feedbackMessage = 'Pelajari kembali materi hukum Nun Sukun dan Tanwin.';
+                }
+                
+                resultDiv.className = `result ${resultClass}`;
+                resultDiv.innerHTML = `
+                    <div>${resultMessage}</div>
+                    <div class="score">Skor Anda: ${score}/${totalQuestions} (${percentage}%)</div>
+                    <div class="feedback">${feedbackMessage}</div>
+                `;
+                resultDiv.style.display = 'block';
+                
+                // Scroll ke hasil
+                resultDiv.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Fungsi untuk mereset kuis
+            resetBtn.addEventListener('click', function() {
+                // Menghapus semua jawaban
+                for (let i = 1; i <= 20; i++) {
+                    const selectElement = document.getElementById(`q${i}`);
+                    selectElement.value = '';
+                    selectElement.style.backgroundColor = '';
+                }
+                
+                // Menyembunyikan hasil
+                resultDiv.style.display = 'none';
+                
+                // Scroll ke atas
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
